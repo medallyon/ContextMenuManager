@@ -55,6 +55,8 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+
       - uses: actions/download-artifact@v4
         with:
           merge-multiple: true
@@ -62,8 +64,14 @@ jobs:
       - name: Checksums
         run: sha256sum *.zip > SHA256SUMS.txt
 
+      - name: Contributors
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/release-contributors.sh "$GITHUB_REPOSITORY" "$GITHUB_REF_NAME" > release-notes.md
+
       - uses: softprops/action-gh-release@v2
         with:
+          body_path: release-notes.md
           files: |
             *.zip
             SHA256SUMS.txt
