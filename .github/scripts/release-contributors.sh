@@ -26,7 +26,8 @@ reports=$({
 avatars() {
   local line=""
   for login in $1; do
-    line+="[![@$login](https://github.com/$login.png?size=64)](https://github.com/$login \"@$login\") "
+    # width/height because GitHub ignores ?size= for default (identicon) avatars
+    line+="<a href=\"https://github.com/$login\" title=\"@$login\"><img src=\"https://github.com/$login.png?size=64\" width=\"64\" height=\"64\" alt=\"@$login\"></a> "
   done
   echo "${line% }"
 }
